@@ -12,6 +12,7 @@ const aggHuesped = document.querySelector("#agg-huespedes")
 const divCiudad = document.querySelector("#div-ciudad")
 const divHuesped = document.querySelector("#div-huesped");
 const filtroGuest = document.querySelector("#filtro-guest")
+const fondo = document.querySelector("#fondo-filtro")
 
 let adultosCount = parseInt(localStorage.getItem('adultosCount')) || 0;
 let niñosCount = parseInt(localStorage.getItem('niñosCount')) || 0;
@@ -22,13 +23,14 @@ function abrirCerrarModal() {
 
         if (target.id === 'openModal' || target.closest('#openModal')) {
             document.getElementById('modal-filtro').classList.remove('hidden');
-
+            fondo.classList.remove("hidden")
             resetearModal();
             return;
         }
 
         if (target.id === 'closeModal' || target.closest('#cerrarModal') || target.id === 'modalBackdrop') {
             document.getElementById('modal-filtro').classList.add('hidden');
+            fondo.classList.add("hidden")
             return;
         }
     });
@@ -252,6 +254,7 @@ function realizarBusqueda() {
     resetearHuespedes();
     aggHuesped.classList.add('hidden');
     document.getElementById('modal-filtro').classList.add('hidden');
+    fondo.classList.add(`hidden`);
 }
 
 // NUEVA FUNCIÓN PARA MOSTRAR MENSAJE
@@ -342,6 +345,40 @@ function resetearHuespedes() {
     niñosCount = 0;
     limpiarHuespedesStorage();
 }
+// themeUtils.js - Agrega estas funciones al final de tu utils.js
+
+function inicializarTheme() {
+    const theme = localStorage.getItem('theme') || 'light';
+    aplicarTheme(theme);
+    configurarThemeToggle();
+}
+
+function aplicarTheme(theme) {
+    if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.querySelector('#sunIcon').classList.remove('hidden');
+        document.querySelector('#moonIcon').classList.add('hidden');
+    } else {
+        document.documentElement.classList.remove('dark');
+        document.querySelector('#sunIcon').classList.add('hidden');
+        document.querySelector('#moonIcon').classList.remove('hidden');
+    }
+    localStorage.setItem('theme', theme);
+}
+
+function configurarThemeToggle() {
+    const themeToggle = document.querySelector('#themeToggle');
+
+    if (!themeToggle) return;
+
+    themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        const newTheme = isDark ? 'light' : 'dark';
+        aplicarTheme(newTheme);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', inicializarTheme);
 
 export {
     abrirCerrarModal,
